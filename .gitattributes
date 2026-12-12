@@ -1,0 +1,10 @@
+# Use LF for text unless a reproducibility check requires another ending.
+* text=auto eol=lf
+
+# Experiment 5 verifies these six source files against byte hashes in manifest.json.
+/src/avito_price_extraction/data/dialogue_data.py text eol=crlf
+/src/avito_price_extraction/extraction/baseline.py text eol=crlf
+/src/avito_price_extraction/extraction/candidate_generator.py text eol=crlf
+/src/avito_price_extraction/features/candidate_features.py text eol=crlf
+/src/avito_price_extraction/models/inference.py text eol=crlf
+/src/avito_price_extraction/models/transport_top2.py text eol=lf
