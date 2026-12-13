@@ -8,13 +8,14 @@ Experiment 5 извлекает максимальную приемлемую д
 
 Нужны Git, PowerShell и 64-разрядный Python 3.12 (проверено на 3.12.12). Используйте Git для клонирования. При выгрузке он применяет правила окончаний строк из `.gitattributes`, от которых зависит проверка SHA‑256 исходников модели.
 
+Воспроизводимость проверена на теге [`v1.0.0`](https://github.com/abrician/avito-price-extraction-bootcamp/releases/tag/v1.0.0).
+
 ```powershell
 git clone https://github.com/abrician/avito-price-extraction-bootcamp.git
 cd avito-price-extraction-bootcamp
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -m pytest -q
 ```
 
 Если команда `py` недоступна, создайте окружение через `& 'C:/path/to/Python312/python.exe' -m venv .venv`, подставив путь к своему Python. Все дальнейшие команды выполняйте из корня клона.
@@ -47,6 +48,12 @@ Get-Content .\SHA256SUMS | ForEach-Object {
 Два файла должны оказаться в `artifacts/stage4/`, ещё два в `artifacts/production/transport_top2/experiment-05-model-v1/`. [Полные пути](docs/PROJECT_GUIDE.md#инференс)
 
 ### 4. Генерация и проверка
+
+После распаковки моделей запустите полный набор тестов. Сквозной тест использует `BEST.joblib` из релиза.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/generate_submission.py --transport-top2
